@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:orientation="horizontal">
+
+    <FrameLayout
+        android:id="@+id/mapContainer"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1">
+
+        <!-- MapView is inserted here (index 0) from code -->
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_margin="4dp"
+            android:orientation="vertical">
+
+            <Button android:id="@+id/btnGpx" style="@style/MapButton" android:text="GPX" android:textSize="17sp" />
+            <Button android:id="@+id/btnTracks" style="@style/MapButton" android:text="☰" />
+            <Button android:id="@+id/btnSettings" style="@style/MapButton" android:text="⚙" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|center_vertical"
+            android:layout_margin="4dp"
+            android:orientation="vertical">
+
+            <Button android:id="@+id/btnZoomIn" style="@style/MapButton" android:text="+" android:textSize="30sp" />
+            <Button android:id="@+id/btnZoomOut" style="@style/MapButton" android:text="−" android:textSize="30sp" />
+            <Button android:id="@+id/btnRecenter" style="@style/MapButton" android:text="◎" android:textSize="28sp" />
+            <Button android:id="@+id/btnOrientation" style="@style/MapButton" android:text="N" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/offTrackBanner"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="8dp"
+            android:background="#E0D00000"
+            android:paddingStart="18dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="8dp"
+            android:textColor="#FFFFFF"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|start"
+            android:layout_margin="6dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/gpsStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="#B0000000"
+                android:paddingStart="8dp"
+                android:paddingTop="3dp"
+                android:paddingEnd="8dp"
+                android:paddingBottom="3dp"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <!-- Tap to open OBD2 screen -->
+            <TextView
+                android:id="@+id/obdStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:background="#B0000000"
+                android:paddingStart="10dp"
+                android:paddingTop="3dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="3dp"
+                android:text="OBD"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/dashPanel"
+        android:layout_width="320dp"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="2dp">
+
+        <LinearLayout
+            android:id="@+id/dashGrid"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="76dp"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/btnTripMinus" style="@style/TripButton" android:text="−" />
+            <Button android:id="@+id/btnTripReset" style="@style/TripButton" android:text="RESET" android:textSize="18sp" />
+            <Button android:id="@+id/btnTripPlus" style="@style/TripButton" android:text="+" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
